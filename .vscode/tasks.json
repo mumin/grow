@@ -1,0 +1,79 @@
+{
+  // "flutter"/"dart" task types come from the Dart extension and use the
+  // SDK it found, so they work even when flutter isn't on PATH.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Check: all (format, analyze, test)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/tool/check.ps1"
+      ],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Analyze (strict)",
+      "type": "flutter",
+      "command": "flutter",
+      "args": ["analyze", "--fatal-infos"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Format: check",
+      "type": "dart",
+      "command": "dart",
+      "args": ["format", "--output=none", "--set-exit-if-changed", "lib", "test"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Format: apply",
+      "type": "dart",
+      "command": "dart",
+      "args": ["format", "lib", "test"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Fix: preview",
+      "type": "dart",
+      "command": "dart",
+      "args": ["fix", "--dry-run"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Fix: apply",
+      "type": "dart",
+      "command": "dart",
+      "args": ["fix", "--apply"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Test",
+      "type": "flutter",
+      "command": "flutter",
+      "args": ["test"],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Test with coverage",
+      "type": "flutter",
+      "command": "flutter",
+      "args": ["test", "--coverage"],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Pub: outdated",
+      "type": "flutter",
+      "command": "flutter",
+      "args": ["pub", "outdated"],
+      "problemMatcher": []
+    }
+  ]
+}

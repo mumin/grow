@@ -1,0 +1,101 @@
+# Static analysis config. Run `flutter analyze` (or the "Check: all" VS Code
+# task / tool/check.ps1) to see every issue. CI-style checks use
+# `--fatal-infos`, so every lint below must be fixed or explicitly ignored.
+#
+# Base set: package:flutter_lints (which includes package:lints/recommended).
+# The rules below are extra, stricter rules on top of that base.
+# Rule docs: https://dart.dev/lints
+#
+# To silence a rule for one line:   // ignore: rule_name
+# For a whole file:                 // ignore_for_file: rule_name
+
+include: package:flutter_lints/flutter.yaml
+
+formatter:
+  page_width: 80
+  trailing_commas: automate
+
+analyzer:
+  language:
+    # No implicit downcasts from dynamic, no un-inferrable types, no raw
+    # generics like `List` without a type argument.
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "**/*.mocks.dart"
+
+  # Show these as warnings instead of infos in the editor, because they
+  # usually point at real bugs rather than style.
+  errors:
+    avoid_dynamic_calls: warning
+    cancel_subscriptions: warning
+    close_sinks: warning
+    unawaited_futures: warning
+    use_build_context_synchronously: warning
+
+linter:
+  rules:
+    # --- Bugs & runtime safety ---
+    - avoid_dynamic_calls
+    - avoid_slow_async_io
+    - avoid_type_to_string
+    - avoid_void_async
+    - cancel_subscriptions
+    - close_sinks
+    - comment_references
+    - literal_only_boolean_expressions
+    - no_adjacent_strings_in_list
+    - only_throw_errors
+    - test_types_in_equals
+    - throw_in_finally
+    - unawaited_futures
+    - unnecessary_statements
+
+    # --- Flutter widgets ---
+    - prefer_const_constructors
+    - prefer_const_declarations
+    - prefer_const_literals_to_create_immutables
+    - sized_box_shrink_expand
+    - use_colored_box
+    - use_decorated_box
+
+    # --- Clarity & consistency ---
+    - always_declare_return_types
+    - always_use_package_imports
+    - avoid_bool_literals_in_conditional_expressions
+    - avoid_escaping_inner_quotes
+    - avoid_multiple_declarations_per_line
+    - avoid_redundant_argument_values
+    - avoid_unused_constructor_parameters
+    - combinators_ordering
+    - deprecated_consistency
+    - directives_ordering
+    - leading_newlines_in_multiline_strings
+    - matching_super_parameters
+    - missing_whitespace_between_adjacent_strings
+    - no_literal_bool_comparisons
+    - noop_primitive_operations
+    - parameter_assignments
+    - prefer_final_in_for_each
+    - prefer_final_locals
+    - prefer_null_aware_method_calls
+    - prefer_single_quotes
+    - sort_pub_dependencies
+    - unnecessary_breaks
+    - unnecessary_lambdas
+    - unnecessary_null_checks
+    - unnecessary_parenthesis
+    - unnecessary_raw_strings
+    - use_enums
+    - use_named_constants
