@@ -1,6 +1,7 @@
-# Runs every quality gate: formatting, strict analysis, and tests.
+# Runs the quality gates: generated code, formatting, strict analysis, tests.
 # Exits non-zero on the first failure, so it can be used as a pre-commit hook
-# or CI step. Usage:  powershell -ExecutionPolicy Bypass -File tool/check.ps1
+# or CI step. Windows twin of tool/check.sh: keep the steps in sync.
+# Usage:  powershell -ExecutionPolicy Bypass -File tool/check.ps1
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -33,6 +34,7 @@ function Invoke-Step([string]$name, [scriptblock]$step) {
     }
 }
 
+Invoke-Step 'Generate localizations' { & $flutter gen-l10n | Out-Null }
 Invoke-Step 'Format' { & $dart format --output=none --set-exit-if-changed lib test }
 Invoke-Step 'Analyze' { & $flutter analyze --fatal-infos }
 Invoke-Step 'Test' { & $flutter test }

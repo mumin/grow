@@ -23,11 +23,11 @@
       "flutterMode": "release"
     },
     {
-      "name": "grow (Chrome)",
+      "name": "grow (Edge)",
       "request": "launch",
       "type": "dart",
       "program": "lib/main.dart",
-      "deviceId": "chrome"
+      "deviceId": "edge"
     },
     {
       "name": "All tests",

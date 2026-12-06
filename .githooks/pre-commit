@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Fast checks before every commit (no tests; pre-push runs those).
+# Enable once per clone with: git config core.hooksPath .githooks
+exec "$(git rev-parse --show-toplevel)/tool/check.sh" --quick

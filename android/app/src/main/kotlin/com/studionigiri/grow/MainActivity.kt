@@ -1,4 +1,4 @@
-package com.example.grow
+package com.studionigiri.grow
 
 import io.flutter.embedding.android.FlutterActivity
 

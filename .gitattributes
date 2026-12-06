@@ -1,0 +1,4 @@
+# Normalize line endings so scripts work on every OS (matches .editorconfig).
+* text=auto eol=lf
+*.{bat,cmd,ps1} text eol=crlf
+*.{png,jpg,jpeg,gif,webp,ico,ttf,otf,jar} binary

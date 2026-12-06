@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "appTitle": "Grow",
+  "@appTitle": {
+    "description": "App name, shown in the app switcher and the home app bar."
+  },
+  "homeEmptyTitle": "Nothing planted yet",
+  "@homeEmptyTitle": {
+    "description": "Heading on the home screen before the user has any goals."
+  },
+  "homeEmptyBody": "Your goals will grow here.",
+  "@homeEmptyBody": {
+    "description": "Supporting text under homeEmptyTitle."
+  }
+}

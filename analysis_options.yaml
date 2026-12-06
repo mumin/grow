@@ -28,12 +28,10 @@ analyzer:
     - android/**
     - ios/**
     - web/**
-    - windows/**
-    - macos/**
-    - linux/**
     - "**/*.g.dart"
     - "**/*.freezed.dart"
     - "**/*.mocks.dart"
+    - lib/l10n/app_localizations*.dart
 
   # Show these as warnings instead of infos in the editor, because they
   # usually point at real bugs rather than style.
