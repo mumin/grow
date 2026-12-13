@@ -17,9 +17,9 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_riverpod: ^3.5.0
-  go_router: ^18.1.5
+  go_router: ^18.2.0
   intl: ^0.20.3 # Used by the generated localization code.
-  material_ui: ^1.12.0
+  material_ui: ^1.13.0
   rive: ^0.14.11
 
 dev_dependencies:
